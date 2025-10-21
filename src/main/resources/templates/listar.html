@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Listado de Cursos</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-primary" th:text="${titulo}"></h1>
+        
+        <a th:href="@{/}" class="btn btn-secondary mb-2">Volver</a>
+        <a th:href="@{/cursos/form}" class="btn btn-primary mb-2">Crear Curso</a>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>Listado de Cursos</h5>
+                <div class="float-right">
+                    <a th:href="@{/cursos/listar/pdf}" class="btn btn-danger btn-sm">PDF</a>
+                    <a th:href="@{/cursos/listar/xls}" class="btn btn-success btn-sm">Excel</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Créditos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="curso: ${cursos}">
+                            <td th:text="${curso.id}"></td>
+                            <td th:text="${curso.nombre}"></td>
+                            <td th:text="${curso.creditos}"></td>
+                            <td>
+                                <a th:href="@{/cursos/ver/} + ${curso.id}" class="btn btn-info btn-sm">Ver</a>
+                                <a th:href="@{/cursos/form/} + ${curso.id}" class="btn btn-warning btn-sm">Editar</a>
+                                <a th:href="@{/cursos/eliminar/} + ${curso.id}" class="btn btn-danger btn-sm" 
+                                   onclick="return confirm('¿Estás seguro de eliminar este curso?');">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
